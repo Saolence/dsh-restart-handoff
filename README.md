@@ -153,8 +153,13 @@ dsh plugin --profile desktop add @saolence/dsh-restart-handoff
 | `0.2.2-alpha.2`、`0.2.2-alpha.3` | `~4.0.6-alpha.1`、`~4.0.6-alpha.2`，分别对应 |
 | `0.2.2-rc.1` 至 `0.2.2-rc.5`、`0.2.3-alpha.1` | `~4.1.0` |
 | `0.2.3-alpha.2` | `~4.2.0-alpha.1` |
+| `0.2.3-alpha.3` | `~4.2.0-alpha.2` |
+| `0.2.3-alpha.4` | `~4.2.0-alpha.3` |
+| `0.3.0-alpha.1` | `~4.2.0-alpha.4` |
 
-插件沿用旧宿主提供的 `requestRejection`。在采用新路由接口的宿主上，插件要求 DSH 完成认证，并校验 `owner` 权限。两条路径都有自动化测试，`0.2.3-alpha.2` 已在桌面版验证。
+插件沿用旧宿主提供的 `requestRejection`。在采用新路由接口的宿主上，插件要求 DSH 完成认证，并校验 `owner` 权限。两条路径都有自动化测试，`0.3.0-alpha.1` 已在桌面版验证。
+
+`ctx.agents.roots()` 与 `isOwnedBy()` 已在 DSH `0.2.1-rc.3` 移除。现在找根会话走 Session header：`origin === "subagent"` 的会话沿 `parentSession` 逐级上溯；普通 fork 即使带 `parentSession` 也不会被当成委派。
 
 ## 也支持 dsh web
 

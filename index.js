@@ -428,25 +428,33 @@ export function apply(ctx) {
   /**
    * A tool call made by a delegated child belongs to the child's Session, but the
    * human is looking at — and the hand-off must go back to — the root Session that
-   * spawned it. Walk up with the agent registry; unknown ids are returned as-is.
+   * spawned it.
+   *
+   * `ctx.agents.roots()` and `isOwnedBy()` were removed in DSH 0.2.1-rc.3, so walk
+   * the durable header chain instead: a delegated Session's header carries
+   * `origin: "subagent"` plus the `parentSession` that created it. Ordinary forked
+   * Sessions may also carry `parentSession` while staying root-owned, which is why
+   * the origin check comes first. Unknown or dead ids are returned as-is.
    */
   function rootSessionOf(sessionId) {
-    if (!sessionId || !ctx.agents) return sessionId;
-    try {
-      for (const root of ctx.agents.roots()) {
-        if (root.id === sessionId) return sessionId;
-        if (ctx.agents.isOwnedBy(sessionId, root)) return root.id;
-      }
-    } catch {
-      /* fall through to the id we were given */
+    if (!sessionId) return sessionId;
+    let current = sessionId;
+    const seen = new Set([current]);
+    for (let depth = 0; depth < 8; depth += 1) {
+      const header = ctx.agents?.get?.(current)?.session?.header;
+      if (!header || header.origin !== "subagent") return current;
+      const parent = header.parentSession;
+      if (typeof parent !== "string" || parent === "" || seen.has(parent)) return current;
+      seen.add(parent);
+      current = parent;
     }
-    return sessionId;
+    return current;
   }
 
   /**
    * Only the main Session restarts the host. Two independent signals are read:
-   * the child markers on the Session header, and the Agent registry's
-   * ownership chain (a teammate is spawned by — and owned by — the Lead).
+   * the child markers on the Session header, and the `parentSession` chain a
+   * delegated Session carries (a teammate is spawned by the Lead).
    */
   function isDelegatedAgent(agent) {
     if (isChildAgent(agent) === true) return true;

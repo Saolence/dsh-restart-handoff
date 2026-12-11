@@ -153,8 +153,13 @@ dsh plugin --profile desktop add @saolence/dsh-restart-handoff
 | `0.2.2-alpha.2`, `0.2.2-alpha.3` | `~4.0.6-alpha.1`, `~4.0.6-alpha.2`, respectively |
 | `0.2.2-rc.1` through `0.2.2-rc.5`, `0.2.3-alpha.1` | `~4.1.0` |
 | `0.2.3-alpha.2` | `~4.2.0-alpha.1` |
+| `0.2.3-alpha.3` | `~4.2.0-alpha.2` |
+| `0.2.3-alpha.4` | `~4.2.0-alpha.3` |
+| `0.3.0-alpha.1` | `~4.2.0-alpha.4` |
 
-The plugin uses `requestRejection` on hosts that provide it. On hosts with the newer route API, it requires DSH authentication and checks for an `owner` peer. Automated tests cover both paths. DSH `0.2.3-alpha.2` was also verified on Desktop.
+The plugin uses `requestRejection` on hosts that provide it. On hosts with the newer route API, it requires DSH authentication and checks for an `owner` peer. Automated tests cover both paths. DSH `0.3.0-alpha.1` was also verified on Desktop.
+
+`ctx.agents.roots()` and `isOwnedBy()` were removed in DSH `0.2.1-rc.3`. Resolving the root Session now walks the Session header: a Session with `origin === "subagent"` climbs `parentSession`, while an ordinary fork that happens to carry `parentSession` is not treated as delegated.
 
 ## Also works with `dsh web`
 
