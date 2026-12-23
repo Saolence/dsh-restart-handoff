@@ -148,6 +148,8 @@ dsh plugin --profile desktop add @saolence/dsh-restart-handoff
 
 ### Version compatibility
 
+The plugin declares no DSH or Cordis version range and does not block installation by version number. The table lists host versions checked during compatibility work:
+
 | DSH | Cordis dependency declared by the host |
 | --- | --- |
 | `0.2.2-alpha.2`, `0.2.2-alpha.3` | `~4.0.6-alpha.1`, `~4.0.6-alpha.2`, respectively |
@@ -156,8 +158,9 @@ dsh plugin --profile desktop add @saolence/dsh-restart-handoff
 | `0.2.3-alpha.3` | `~4.2.0-alpha.2` |
 | `0.2.3-alpha.4` | `~4.2.0-alpha.3` |
 | `0.3.0-alpha.1` | `~4.2.0-alpha.4` |
+| `0.4.0-alpha.1` | `~4.2.2-alpha.3` |
 
-The plugin uses `requestRejection` on hosts that provide it. On hosts with the newer route API, it requires DSH authentication and checks for an `owner` peer. Automated tests cover both paths. DSH `0.3.0-alpha.1` was also verified on Desktop.
+The plugin uses `requestRejection` on hosts that provide it. On hosts with the newer route API, it requires DSH authentication and checks for an `owner` peer. Automated tests cover both paths; on `0.4.0-alpha.1`, plugin loading, the status route and delivery of the client modules were verified in a `dsh web` host.
 
 `ctx.agents.roots()` and `isOwnedBy()` were removed in DSH `0.2.1-rc.3`. Resolving the root Session now walks the Session header: a Session with `origin === "subagent"` climbs `parentSession`, while an ordinary fork that happens to carry `parentSession` is not treated as delegated.
 
@@ -214,4 +217,4 @@ Parameters: `s=idle|countdown|waiting|handoff|empty` for scenarios, `theme=dark`
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Current version 0.2.2.
+MIT, see [LICENSE](LICENSE). Current version 0.2.4.

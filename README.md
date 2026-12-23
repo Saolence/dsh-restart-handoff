@@ -148,6 +148,8 @@ dsh plugin --profile desktop add @saolence/dsh-restart-handoff
 
 ### 版本兼容性
 
+插件不声明 DSH 或 Cordis 的版本范围，不按版本号阻止安装。下表是已核对过的宿主版本，仅供排查参考：
+
 | DSH | 宿主声明的 Cordis 依赖 |
 | --- | --- |
 | `0.2.2-alpha.2`、`0.2.2-alpha.3` | `~4.0.6-alpha.1`、`~4.0.6-alpha.2`，分别对应 |
@@ -156,8 +158,9 @@ dsh plugin --profile desktop add @saolence/dsh-restart-handoff
 | `0.2.3-alpha.3` | `~4.2.0-alpha.2` |
 | `0.2.3-alpha.4` | `~4.2.0-alpha.3` |
 | `0.3.0-alpha.1` | `~4.2.0-alpha.4` |
+| `0.4.0-alpha.1` | `~4.2.2-alpha.3` |
 
-插件沿用旧宿主提供的 `requestRejection`。在采用新路由接口的宿主上，插件要求 DSH 完成认证，并校验 `owner` 权限。两条路径都有自动化测试，`0.3.0-alpha.1` 已在桌面版验证。
+插件沿用旧宿主提供的 `requestRejection`。在采用新路由接口的宿主上，插件要求 DSH 完成认证，并校验 `owner` 权限。两条路径都有自动化测试；`0.4.0-alpha.1` 的 `dsh web` 宿主已实测插件加载、状态接口和前端模块下发，设置页契约测试通过。
 
 `ctx.agents.roots()` 与 `isOwnedBy()` 已在 DSH `0.2.1-rc.3` 移除。现在找根会话走 Session header：`origin === "subagent"` 的会话沿 `parentSession` 逐级上溯；普通 fork 即使带 `parentSession` 也不会被当成委派。
 
@@ -214,4 +217,4 @@ python3 -m http.server 8781 --directory test/preview
 
 ## 许可
 
-MIT，见 [LICENSE](LICENSE)。当前版本 0.2.2。
+MIT，见 [LICENSE](LICENSE)。当前版本 0.2.4。

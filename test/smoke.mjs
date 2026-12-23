@@ -12,6 +12,14 @@ import os from "node:os";
 import { join } from "node:path";
 import { appPath, helperScript, logPath } from "../lib/relaunch.js";
 
+// --- package compatibility ------------------------------------------------
+const manifest = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+assert.equal(manifest.engines?.dsh, undefined, "DSH must not be gated by a declared version range");
+assert.equal(manifest.peerDependencies?.["@deepseek-ai/cordis"], undefined, "Cordis is supplied by the host without a version gate");
+for (const name of Object.keys(manifest.peerDependencies ?? {})) {
+  assert.ok(!/^@deepseek-ai\/dsh(?:-|$)/.test(name), `no DSH peer range for ${name}`);
+}
+
 // --- relaunch ------------------------------------------------------------
 assert.ok(appPath().endsWith(".app"), "appPath should end with .app");
 const script = helperScript(4242);
