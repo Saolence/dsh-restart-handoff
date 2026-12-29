@@ -159,8 +159,11 @@ dsh plugin --profile desktop add @saolence/dsh-restart-handoff
 | `0.2.3-alpha.4` | `~4.2.0-alpha.3` |
 | `0.3.0-alpha.1` | `~4.2.0-alpha.4` |
 | `0.4.0-alpha.1` | `~4.2.2-alpha.3` |
+| `0.4.0-rc.1` | `~4.3.0` |
 
 插件沿用旧宿主提供的 `requestRejection`。在采用新路由接口的宿主上，插件要求 DSH 完成认证，并校验 `owner` 权限。两条路径都有自动化测试；`0.4.0-alpha.1` 的 `dsh web` 宿主已实测插件加载、状态接口和前端模块下发，设置页契约测试通过。
+
+DSH 0.4 起 timer 服务键迁移为 `std:timer`；插件从 0.2.5 起按新服务键注入，`0.4.0-rc.1` 桌面端已确认插件激活。
 
 `ctx.agents.roots()` 与 `isOwnedBy()` 已在 DSH `0.2.1-rc.3` 移除。现在找根会话走 Session header：`origin === "subagent"` 的会话沿 `parentSession` 逐级上溯；普通 fork 即使带 `parentSession` 也不会被当成委派。
 

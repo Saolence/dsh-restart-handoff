@@ -159,8 +159,11 @@ The plugin declares no DSH or Cordis version range and does not block installati
 | `0.2.3-alpha.4` | `~4.2.0-alpha.3` |
 | `0.3.0-alpha.1` | `~4.2.0-alpha.4` |
 | `0.4.0-alpha.1` | `~4.2.2-alpha.3` |
+| `0.4.0-rc.1` | `~4.3.0` |
 
 The plugin uses `requestRejection` on hosts that provide it. On hosts with the newer route API, it requires DSH authentication and checks for an `owner` peer. Automated tests cover both paths; on `0.4.0-alpha.1`, plugin loading, the status route and delivery of the client modules were verified in a `dsh web` host.
+
+Since DSH 0.4 the timer service key is `std:timer`; starting with 0.2.5 the plugin injects the new key, and plugin activation has been confirmed on the `0.4.0-rc.1` desktop host.
 
 `ctx.agents.roots()` and `isOwnedBy()` were removed in DSH `0.2.1-rc.3`. Resolving the root Session now walks the Session header: a Session with `origin === "subagent"` climbs `parentSession`, while an ordinary fork that happens to carry `parentSession` is not treated as delegated.
 

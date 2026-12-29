@@ -19,6 +19,8 @@ process.env.DSH_RESTART_HANDOFF_DIR = dir;
 process.env.DSH_RESTART_HANDOFF_LOG = join(dir, "restart-handoff.log");
 
 const mod = await import("../index.js");
+assert.ok(mod.inject.includes("std:timer"), "DSH 0.4 timer service key must be std:timer");
+assert.ok(!mod.inject.includes("timer"), "legacy timer key leaves the plugin pending on DSH 0.4");
 
 const events = [];
 const tools = [];

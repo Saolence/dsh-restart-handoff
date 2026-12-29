@@ -45,7 +45,7 @@ import {
 
 export const name = "restart-handoff";
 
-export const inject = ["webServer", "connection", "tools", "agents", "sessionController", "timer"];
+export const inject = ["webServer", "connection", "tools", "agents", "sessionController", "std:timer"];
 
 const ROUTE_PREFIX = "/restart-handoff";
 const MAX_BODY_BYTES = 64 * 1024;
